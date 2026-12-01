@@ -67,3 +67,12 @@ file_size_limit = "200MiB"
 [db.seed]
 enabled = true
 sql_paths = ["./seed.sql"]
+
+# Hosted project (GitHub Pages frontend). `supabase config push` applies everything above,
+# with these overrides, to the project whose ref matches project_id.
+[remotes.production]
+project_id = "jyqzhjqchxgdwnaqtrre"
+
+[remotes.production.auth]
+site_url = "https://prak-mtl.github.io/dwello-rentals/"
+additional_redirect_urls = ["https://prak-mtl.github.io/dwello-rentals/**"]

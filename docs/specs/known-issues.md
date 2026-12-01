@@ -38,6 +38,12 @@ These were found while writing the specs on 2026-12-01. Items marked **Fixed** w
 | Owner account deletion cancelled requests directly, so the draft stayed DRAFT and the creator wasn't told | `owner_requests_cancelled` trigger now handles every cancel path |
 | Reinstating an agent from the Agents table left `profiles.suspended_at` set, so they got leads they couldn't accept | `admin_set_broker_suspended(false)` clears both flags |
 
+## Hosted (Supabase free tier)
+
+- **Email sign-in codes:** the free tier rejects custom email templates while it uses Supabase's default mailer, so the hosted project still sends the stock magic-link emails, which have no `{{ .Token }}`. The S15 six-digit code screen can't be completed by email until a custom SMTP is set (Auth → SMTP, e.g. Resend) and the `otp.html` templates are pushed with `supabase config push`. The default mailer also allows only a few emails per hour.
+- **Upload size:** the free tier caps every upload at 50 MiB, below the `listing-media` bucket's 200 MiB limit, so larger creator videos fail on the hosted project.
+- **No seed:** the hosted DB has no demo data or admin. The first admin is granted by hand (see `supabase/README.md` §2).
+
 ## Still open (smaller / need a product call)
 
 - Admin manual lead assignment skips the locality, balance and block checks. This may be intentional as an ops override.

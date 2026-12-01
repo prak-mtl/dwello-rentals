@@ -46,6 +46,20 @@ Related scripts outside this folder: `scripts/pglite-supabase.mjs` (in-process P
 | `npm run docs:supabase` / `docs:supabase:check` | Regenerates CATALOG.md / fails if it is stale |
 | `npm run check` | typecheck + test:db + catalog check: run it before every commit that touches `supabase/` |
 
+### Hosted project (production)
+
+Project `dwello` (ref `jyqzhjqchxgdwnaqtrre`, region `ap-south-1`), linked via `supabase link`. The DB password is `SUPABASE_DB_PASSWORD` in `.env.local` (gitignored). Studio is the project dashboard; there is no Mailpit.
+
+| Change | Command |
+|---|---|
+| New migration | `supabase db push --remote --yes` (never pushes `seed.sql`: its demo admin uses a public password) |
+| Edge Function | `supabase functions deploy send-notifications --yes` |
+| Function secrets | `supabase secrets set RESEND_API_KEY=… MAIL_FROM='Dwello <no-reply@your-domain>'` (dry-run while unset) |
+| Auth / storage config | `supabase config push --yes`. `[remotes.production]` in `config.toml` overrides `site_url` / redirect URLs for the hosted project. **Free tier:** custom email templates are rejected until a custom SMTP is configured (Auth → SMTP), so push from a copy of `config.toml` without the `[auth.email.template.*]` blocks and with `storage.file_size_limit = "50MiB"` (the free-tier cap); see known-issues |
+| Cron fan-out | Vault secrets `dwello_functions_url` (`https://jyqzhjqchxgdwnaqtrre.supabase.co/functions/v1`) and `dwello_service_role_key` (the legacy `service_role` JWT, which is what the function compares against) are set |
+| First admin | Sign up in the app, then in the SQL editor: `insert into public.user_roles(user_id, role) select id, 'admin' from auth.users where email = '<email>';` |
+| Frontend | Push to `main`. `.github/workflows/deploy-pages.yml` builds with repo variables `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` (publishable key) |
+
 ## 3. Migrations
 
 There is one file per domain or phase. **Later files redefine functions from earlier ones**, so the live definition of a function is the *last* migration listed under "Defined in" in [CATALOG.md](CATALOG.md#functions).
