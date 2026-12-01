@@ -3,7 +3,7 @@
 Site: https://prak-mtl.github.io/dwello-rentals/
 Studio (Supabase dashboard): https://supabase.com/dashboard/project/jyqzhjqchxgdwnaqtrre
 
-The hosted project started empty: no demo seed, no admin. Every step below happens either in the app or in Studio's **SQL Editor** (left sidebar → SQL Editor → New query → paste → Run).
+**Current state (2026-12-01):** the demo seed is loaded in **public demo mode** (§4A), and `prak.mtl6@gmail.com` is admin. Every step below happens either in the app or in Studio's **SQL Editor** (left sidebar → SQL Editor → New query → paste → Run).
 
 ---
 
@@ -89,7 +89,7 @@ Full flow spec: `docs/specs/features/owner-creator-publish.md`.
 
 `supabase/seed.sql` creates the same demo data as local dev: 24 listings in 6 localities, owners, creators, agents, tenants, and live reservations and leads. All demo accounts share the **public password `dwello-demo`**, and the seed turns on `demo_mode`.
 
-**Load it:** in Studio → SQL Editor, paste the whole of `supabase/seed.sql` and run it. It hasn't been run against the hosted project yet; if it errors, stop and fix the error before retrying. Demo media files aren't in Storage, so seeded listings may show placeholder images.
+**Load it:** in Studio → SQL Editor, paste the whole of `supabase/seed.sql` and run it. Loaded on the hosted project on 2026-12-01 by wrapping it in `begin; … commit;` and running `supabase db query --remote --yes -f <file>`, so a failure rolls back. Don't re-run it: the users are skipped, but listings and scenarios would be duplicated. Demo media files aren't in Storage, so seeded listings may show placeholder images.
 
 Then pick **one** of the two setups:
 

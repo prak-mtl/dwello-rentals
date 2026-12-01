@@ -54,7 +54,7 @@ Project `dwello` (ref `jyqzhjqchxgdwnaqtrre`, region `ap-south-1`), linked via `
 
 | Change | Command |
 |---|---|
-| New migration | `supabase db push --remote --yes` (never pushes `seed.sql`: its demo admin uses a public password) |
+| New migration | `supabase db push --remote --yes` (never pushes `seed.sql`; the seed was loaded once by hand as a public demo, see `docs/hosted-guide.md` §4) |
 | Edge Function | `supabase functions deploy send-notifications --yes` |
 | Function secrets | `supabase secrets set RESEND_API_KEY=… MAIL_FROM='Dwello <no-reply@your-domain>'` (dry-run while unset) |
 | Auth / storage config | `supabase config push --yes`. `[remotes.production]` in `config.toml` overrides `site_url` / redirect URLs for the hosted project. **Free tier:** custom email templates are rejected until a custom SMTP is configured (Auth → SMTP), so push from a copy of `config.toml` without the `[auth.email.template.*]` blocks and with `storage.file_size_limit = "50MiB"` (the free-tier cap); see known-issues |

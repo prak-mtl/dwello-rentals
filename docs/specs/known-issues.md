@@ -44,7 +44,7 @@ These were found while writing the specs on 2026-12-01. Items marked **Fixed** w
 
 - **Email sign-in codes:** the free tier rejects custom email templates while it uses Supabase's default mailer, so the hosted project still sends the stock magic-link emails, which have no `{{ .Token }}`. The S15 six-digit code screen can't be completed by email until a custom SMTP is set (Auth → SMTP, e.g. Resend) and the `otp.html` templates are pushed with `supabase config push`. The default mailer also allows only a few emails per hour.
 - **Upload size:** the free tier caps every upload at 50 MiB, below the `listing-media` bucket's 200 MiB limit, so larger creator videos fail on the hosted project.
-- **No seed:** the hosted DB has no demo data or admin. The first admin is granted by hand (see `supabase/README.md` §2).
+- **Public demo mode:** the hosted DB has the demo seed with `demo_mode = true`, so any visitor can sign in as any persona, **including admin**, through the persona switcher (password `dwello-demo`). Before real users, switch to the private setup in `docs/hosted-guide.md` §4B or start a fresh project.
 
 ## Still open (smaller / need a product call)
 
