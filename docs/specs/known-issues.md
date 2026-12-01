@@ -40,6 +40,8 @@ These were found while writing the specs on 2026-12-01. Items marked **Fixed** w
 
 ## Hosted (Supabase free tier)
 
+- *Fixed:* email sign-in links landed on `https://prak-mtl.github.io/` (a GitHub 404) instead of the app. `signInWithOtp` sent no `emailRedirectTo`, so GoTrue fell back to the browser's Referer, which is trimmed to the bare origin. The user was signed in on the server, but the session was lost on the 404 page, and a second click showed `otp_expired`. `AuthModal.tsx` now passes `emailRedirectTo: window.location.href`.
+
 - **Email sign-in codes:** the free tier rejects custom email templates while it uses Supabase's default mailer, so the hosted project still sends the stock magic-link emails, which have no `{{ .Token }}`. The S15 six-digit code screen can't be completed by email until a custom SMTP is set (Auth → SMTP, e.g. Resend) and the `otp.html` templates are pushed with `supabase config push`. The default mailer also allows only a few emails per hour.
 - **Upload size:** the free tier caps every upload at 50 MiB, below the `listing-media` bucket's 200 MiB limit, so larger creator videos fail on the hosted project.
 - **No seed:** the hosted DB has no demo data or admin. The first admin is granted by hand (see `supabase/README.md` §2).

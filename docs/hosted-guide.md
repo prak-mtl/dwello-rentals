@@ -13,7 +13,7 @@ Dwello has no passwords. You sign in with a one-time email (or SMS) code.
 
 1. Open the site → **Log in or sign up** → enter your email → **Continue**.
 2. Check your inbox (and spam) for an email from Supabase Auth.
-   - **Until custom SMTP is set up** (see §5), the email has a **link**, not a 6-digit code. Click the link. It opens the site already signed in, and you can ignore the code screen.
+   - **Until custom SMTP is set up** (see §5), the email has a **link**, not a 6-digit code. Click the link. It opens the site already signed in, and you can ignore the code screen. Each link works **once** and expires after 10 minutes, and requesting a new one cancels the old one. If you see `otp_expired`, request a fresh email and click only the newest link.
    - After SMTP is set up, the email has the 6-digit code and you type it in.
 3. First time only: the app asks for your first name, last name and date of birth (the sign-up page). Fill it in.
 

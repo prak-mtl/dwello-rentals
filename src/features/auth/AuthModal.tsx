@@ -111,7 +111,10 @@ function AuthDialog({ open, onOpenChange, reason, initialStep, forced, onDone }:
     if (t.kind === 'phone' && providerEnabled(settings.data, 'phone') === false) throw new Error(PHONE_NOT_CONFIGURED);
     const { error } = t.kind === 'phone'
       ? await supabase.auth.signInWithOtp({ phone: t.value, options: { channel: 'sms' } })
-      : await supabase.auth.signInWithOtp({ email: t.value, options: { shouldCreateUser: true } });
+      // emailRedirectTo: if the email carries a link (default template), it must return to this page.
+      // Without it GoTrue falls back to the Referer, which browsers trim to the bare origin, so on
+      // GitHub Pages (served under /dwello-rentals/) the link landed on prak-mtl.github.io/ (a 404).
+      : await supabase.auth.signInWithOtp({ email: t.value, options: { shouldCreateUser: true, emailRedirectTo: window.location.href } });
     if (error) throw new Error(authErrorMessage(error.message, t.kind));
     setCooldown(RESEND_SECONDS);
   }
