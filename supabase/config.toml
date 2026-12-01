@@ -1,0 +1,69 @@
+project_id = "dwello"
+
+[api]
+schemas = ["public"]
+max_rows = 1000
+
+[auth]
+site_url = "http://localhost:5173"
+# OAuth returns to the exact page the user was on (window.location.href), so allow every path.
+additional_redirect_urls = ["http://localhost:5173/**", "http://127.0.0.1:5173/**"]
+enable_signup = true
+
+[auth.email]
+enabled = true
+enable_confirmations = false
+# S15: 6-digit code ("Confirm it's you"), not a magic link. The templates below print {{ .Token }}.
+otp_length = 6
+otp_expiry = 600
+max_frequency = "30s"
+# S22: an email change is confirmed by a 6-digit code sent to the NEW address only, and applies
+# only after verifyOtp({ type: 'email_change' }). The address on the account doesn't change before that.
+double_confirm_changes = false
+secure_password_change = false
+
+[auth.email.template.magic_link]
+subject = "Your Dwello code"
+content_path = "./supabase/templates/otp.html"
+
+[auth.email.template.confirmation]
+subject = "Your Dwello code"
+content_path = "./supabase/templates/otp.html"
+
+[auth.email.template.email_change]
+subject = "Your Dwello code"
+content_path = "./supabase/templates/otp.html"
+
+[auth.sms]
+# Wired for phone OTP; add an SMS provider (Twilio / MessageBird / Textlocal / Vonage) to send real texts.
+# Until then the app shows "Phone sign-in isn't set up on Dwello yet".
+enabled = true
+enable_confirmations = true
+max_frequency = "30s"
+template = "Your Dwello code is {{ .Code }}. It expires in 10 minutes."
+
+[auth.sms.twilio]
+enabled = false
+account_sid = ""
+message_service_sid = ""
+auth_token = "env(SUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN)"
+
+# Set the env vars and flip `enabled = true` to turn these on. While disabled, the
+# "Continue with Google/Apple" buttons explain that they aren't set up yet.
+[auth.external.google]
+enabled = false
+client_id = "env(GOOGLE_CLIENT_ID)"
+secret = "env(GOOGLE_SECRET)"
+skip_nonce_check = true
+
+[auth.external.apple]
+enabled = false
+client_id = "env(APPLE_CLIENT_ID)"
+secret = "env(APPLE_SECRET)"
+
+[storage]
+file_size_limit = "200MiB"
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
