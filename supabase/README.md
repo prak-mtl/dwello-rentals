@@ -56,7 +56,7 @@ Project `dwello` (ref `jyqzhjqchxgdwnaqtrre`, region `ap-south-1`), linked via `
 | Edge Function | `supabase functions deploy send-notifications --yes` |
 | Function secrets | `supabase secrets set RESEND_API_KEY=… MAIL_FROM='Dwello <no-reply@your-domain>'` (dry-run while unset) |
 | Auth / storage config | `supabase config push --yes`. `[remotes.production]` in `config.toml` overrides `site_url` / redirect URLs for the hosted project. **Free tier:** custom email templates are rejected until a custom SMTP is configured (Auth → SMTP), so push from a copy of `config.toml` without the `[auth.email.template.*]` blocks and with `storage.file_size_limit = "50MiB"` (the free-tier cap); see known-issues |
-| Cron fan-out | Vault secrets `dwello_functions_url` (`https://jyqzhjqchxgdwnaqtrre.supabase.co/functions/v1`) and `dwello_service_role_key` (the legacy `service_role` JWT, which is what the function compares against) are set |
+| Cron fan-out | Vault secrets `dwello_functions_url` (`https://jyqzhjqchxgdwnaqtrre.supabase.co/functions/v1`) and `dwello_service_role_key` are set. The key must equal the function's `SUPABASE_SERVICE_ROLE_KEY`, which on this project is the **`sb_secret_…` key** (`supabase projects api-keys --reveal`), not the legacy JWT: the legacy JWT gets 403. Check with `select status_code, count(*) from net._http_response group by 1` |
 | First admin | Sign up in the app, then in the SQL editor: `insert into public.user_roles(user_id, role) select id, 'admin' from auth.users where email = '<email>';` |
 | Frontend | Push to `main`. `.github/workflows/deploy-pages.yml` builds with repo variables `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` (publishable key) |
 
