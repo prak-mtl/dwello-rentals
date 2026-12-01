@@ -48,6 +48,8 @@ Related scripts outside this folder: `scripts/pglite-supabase.mjs` (in-process P
 
 ### Hosted project (production)
 
+Step-by-step for logging in, granting admin and adding data: [`docs/hosted-guide.md`](../docs/hosted-guide.md).
+
 Project `dwello` (ref `jyqzhjqchxgdwnaqtrre`, region `ap-south-1`), linked via `supabase link`. The DB password is `SUPABASE_DB_PASSWORD` in `.env.local` (gitignored). Studio is the project dashboard; there is no Mailpit.
 
 | Change | Command |
