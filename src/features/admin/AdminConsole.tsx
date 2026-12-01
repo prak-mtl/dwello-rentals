@@ -316,7 +316,7 @@ function Reports() {
                 <p className="mt-2 text-sm">{r.details ?? <span className="text-ink-muted">No details given</span>}</p>
                 <dl className="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
                   {r.reported_name && <div><dt className="inline text-ink-muted">Reported user: </dt><dd className="inline">{r.reported_name} ({r.reported_roles.map((x) => ({ broker: 'Agent', owner: 'Owner', creator: 'Creator', admin: 'Admin', tenant: 'Tenant' } as Record<string, string>)[x] ?? x).join(', ') || 'Tenant'}){r.reported_suspended && <span className="ml-1 text-danger">· suspended</span>}</dd></div>}
-                  {r.listing_title && <div><dt className="inline text-ink-muted">Listing: </dt><dd className="inline"><a href={`/listing/${r.listing_id}`} className="underline underline-offset-2">{r.listing_title}</a> · {r.listing_status?.toLowerCase()}</dd></div>}
+                  {r.listing_title && <div><dt className="inline text-ink-muted">Listing: </dt><dd className="inline"><a href={`${import.meta.env.BASE_URL}listing/${r.listing_id}`} className="underline underline-offset-2">{r.listing_title}</a> · {r.listing_status?.toLowerCase()}</dd></div>}
                 </dl>
                 {msgs.length > 0 && (
                   <details className="mt-2"><summary className="cursor-pointer text-sm font-medium">Recent messages ({msgs.length})</summary>

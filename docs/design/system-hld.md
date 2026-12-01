@@ -159,8 +159,8 @@ Full sequence diagrams are in [system-lld §2](system-lld.md#2-end-to-end-sequen
 
 ```mermaid
 flowchart LR
-  dev[Developer machine] -->|npm run build| dist[(dist/ static assets)]
-  dist --> host[Static host / CDN<br/>any SPA host with history fallback]
+  dev[Developer machine] -->|git push main| gha[GitHub Actions<br/>deploy-pages.yml]
+  gha -->|npm run build, BASE_PATH=/dwello-rentals/| host[GitHub Pages<br/>prak-mtl.github.io/dwello-rentals<br/>404.html = SPA fallback]
   dev -->|supabase db push / migration up| proj[Supabase project]
   dev -->|supabase functions deploy| proj
   dev -->|supabase secrets set| proj
@@ -171,9 +171,10 @@ flowchart LR
 | Environment | Frontend | Backend |
 |---|---|---|
 | Local | `vite` dev server on :5173 | `supabase start` (Docker/Colima): API :54321, DB :54322, Studio :54323, Mailpit :54324. Seed applied on start/reset |
-| Hosted (target) | Static build (`tsc -b && vite build`) with `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` | Supabase project: migrations, Edge Function, secrets (`RESEND_API_KEY`, `MAIL_FROM`, `WHATSAPP_*`), Vault secrets for the cron fan-out, auth providers & e-mail templates |
+| Hosted backend notes | Studio is the hosted project's dashboard; Mailpit has no hosted equivalent (auth mail goes through Supabase's built-in SMTP or a custom SMTP, notification mail through Resend) |
+| Hosted | GitHub Pages at `https://prak-mtl.github.io/dwello-rentals/`, built by `.github/workflows/deploy-pages.yml` on every push to `main`. `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` come from repo **variables**; `BASE_PATH` sets Vite's `base` and the router `basename` | Supabase project: migrations, Edge Function, secrets (`RESEND_API_KEY`, `MAIL_FROM`, `WHATSAPP_*`), Vault secrets for the cron fan-out, auth providers & e-mail templates |
 
-There is no CI pipeline in the repo yet. Quality gates are `npm run typecheck`, `npm run test:db` (255 assertions, PGlite) and `npm run test:concurrency` (real stack).
+The only CI is the Pages deploy (build only, no tests). Quality gates are `npm run typecheck`, `npm run test:db` (255 assertions, PGlite) and `npm run test:concurrency` (real stack).
 
 ## 9. Cross-cutting concerns
 
@@ -202,4 +203,4 @@ There is no CI pipeline in the repo yet. Quality gates are `npm run typecheck`, 
 
 ## 11. Risks & open decisions
 
-From [known-issues](../specs/known-issues.md): the public `listing-media` bucket exposes draft media by path; `submit_report` has no rate limit; there is no CI, monitoring or alerting; OSM public tiles aren't for production traffic; WhatsApp is a stub; there's no SMS provider; OAuth is disabled. Several metric and validation semantics need a product decision.
+From [known-issues](../specs/known-issues.md): the public `listing-media` bucket exposes draft media by path; `submit_report` has no rate limit; CI only builds and deploys (no tests), and there is no monitoring or alerting; OSM public tiles aren't for production traffic; WhatsApp is a stub; there's no SMS provider; OAuth is disabled. Several metric and validation semantics need a product decision.

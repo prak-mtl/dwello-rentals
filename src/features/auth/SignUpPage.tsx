@@ -35,7 +35,7 @@ export function SignUpPage() {
     setError(undefined);
     if (providerEnabled(settings.data, 'google') === false) { setError(oauthNotConfigured('google')); return; }
     setBusy(true);
-    const { error: e } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin + next } });
+    const { error: e } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin + import.meta.env.BASE_URL.replace(/\/$/, '') + next } });
     if (e) { setBusy(false); setError(/not enabled|unsupported provider/i.test(e.message) ? oauthNotConfigured('google') : e.message); }
   }
 

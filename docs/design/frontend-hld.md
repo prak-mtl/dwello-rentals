@@ -341,7 +341,9 @@ English (India) only, no i18n framework. Currency `Intl.NumberFormat('en-IN', IN
 |---|---|
 | Env | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` in `.env.local` (template `.env.example`); read in `lib/supabase.ts:4-5`, `auth/authSettings.ts:12-13`, `creator/upload.ts:12-13` |
 | Scripts | `dev` (vite), `build` (`tsc -b && vite build` → `dist/`), `typecheck`, `preview`, `gen:types` (offline PGlite introspection → `lib/database.types.ts`), `test:db`, `test:concurrency` |
-| Output | Static SPA. Host must rewrite unknown paths to `index.html` (history routing). No SSR |
+| Output | Static SPA. Host must rewrite unknown paths to `index.html` (history routing). No SSR. On GitHub Pages the workflow copies `index.html` to `404.html` for this |
+| Base path | `BASE_PATH` env → Vite `base` (`vite.config.ts`); router `basename` and hand-built URLs (OAuth `redirectTo` in `SignUpPage.tsx`, the admin listing link) use `import.meta.env.BASE_URL`. Raw `href="/…"` links must include it too |
+| Deploy | `.github/workflows/deploy-pages.yml` → GitHub Pages; Supabase URL/anon key from repo variables |
 | Runtime config | Business knobs (`demo_mode`, response windows, token costs, weights) come from the `app_config` row, read for everyone (`AuthProvider.tsx:57-61`), edited in Admin → Config |
 | Auth config | Redirect URLs for OAuth and email templates are Supabase-side (`supabase/config.toml`) |
 | Production swaps | OSM tile URL (`components/map/leaflet.ts:12`) per OSM usage policy; enable SMS/OAuth providers (UI adapts via `/auth/v1/settings`) |
